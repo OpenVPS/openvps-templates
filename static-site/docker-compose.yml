@@ -1,0 +1,10 @@
+# Static website served by Nginx. Put your files in ./site
+# Run: docker compose up -d   (site on http://SERVER_IP:8081)
+services:
+  web:
+    image: nginx:1-alpine
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
