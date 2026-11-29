@@ -1,0 +1,14 @@
+# Node.js app. Put your code (with package.json and index.js) next to the Dockerfile.
+# Run: docker compose up -d --build   (app on http://SERVER_IP:3000)
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+    env_file:
+      - path: .env
+        required: false
